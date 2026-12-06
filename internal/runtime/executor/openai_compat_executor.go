@@ -1411,6 +1411,7 @@ type statusErr struct {
 	tosViolation                 bool
 	validationRequired           bool
 	tosPoolPaused                bool
+	aicodeScopeMissing           bool
 	tosAppealURL                 string
 	tosAppealURLText             string
 	// diagnostic is a content-free detail for logs only; it never reaches clients.
@@ -1479,6 +1480,9 @@ func (e statusErr) ErrorCode() string {
 	}
 	if e.tosPoolPaused {
 		return cliproxyauth.ErrorCodeAntigravityTOSPoolPaused
+	}
+	if e.aicodeScopeMissing {
+		return cliproxyauth.ErrorCodeAntigravityAICodeScopeMissing
 	}
 	if e.transientTransport {
 		return cliproxyauth.ErrorCodeTransientTransport
