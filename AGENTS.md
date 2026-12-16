@@ -54,6 +54,10 @@ The `release` branch intentionally carries features not present in `main`. When 
 
 If the conflict is outside these areas and the intent is ambiguous, ask before resolving.
 
+## Shared Credential Logic
+- Implement shared credential rules once in CLIProxyAPI and expose them through its public SDK. CLIProxyAPIHome must call the SDK directly and keep only project-specific logic, such as persistence and cluster scheduling.
+- Verify that CLIProxyAPIHome inherits compatible rule changes for existing providers by updating only the CLIProxyAPI dependency in `go.mod`.
+
 ## Code Conventions
 - Keep changes small and simple (KISS)
 - Comments in English only
